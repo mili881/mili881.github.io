@@ -671,10 +671,10 @@ go(0);
 $('#hintBtn').onclick=e=>{const o=$('#hint').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Ocultar pista':'Ver pista'};
 
 const keep=new Set([2,3,4]),sel=new Set();
-['C','a','m','i','l','l','a'].forEach((c,i)=>{const t=tile(c);t.setAttribute('aria-pressed','false');t.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);t.setAttribute('aria-pressed',sel.has(i))};$('#nameTiles').append(t)});
+['C','a','m','i','l','i','a'].forEach((c,i)=>{const t=tile(c);t.setAttribute('aria-pressed','false');t.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);t.setAttribute('aria-pressed',sel.has(i))};$('#nameTiles').append(t)});
 $('#chk2').onclick=()=>{
-  const ok=sel.size===3&&sel.has(2)&&sel.has(3)&&(sel.has(4)||sel.has(5));
-  if(ok){$('#m2').textContent='¡Eso! Se quedan m, i y l.';setTimeout(()=>go(3),700)}
+  const ok=sel.size===4&&[2,3,4,5].every(i=>sel.has(i));
+  if(ok){$('#m2').textContent='¡Eso! Se quedan m, i, l e i.';setTimeout(()=>go(3),700)}
   else{$('#m2').textContent='Casi. Piensa en cómo suena el naming.';shake('#nameTiles')}
 };
 const hunt=['a','m','o','i','L','u','i','e','a','k','n','s'],good=new Set([1,3,4,6]);let found=0;
